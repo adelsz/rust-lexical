@@ -17,4 +17,8 @@ fn issue_87_test() {
         f64::from_lexical_with_options::<{ C_HEX_STRING }>(b"c2.a8p10", &HEX_FLOAT),
         Ok((0xc2a8 * (1 << 10)) as f64 / 256 as f64)
     );
+    assert_eq!(
+        f64::from_lexical_with_options::<{ C_HEX_STRING }>(b"2.p10", &HEX_FLOAT),
+        Ok((2 * (1 << 10)) as f64)
+    );
 }

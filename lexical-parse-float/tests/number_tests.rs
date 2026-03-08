@@ -1,4 +1,6 @@
 use lexical_parse_float::number::Number;
+#[cfg(all(feature = "format", feature = "power-of-two"))]
+use lexical_util::format::C_HEX_STRING;
 use lexical_util::format::STANDARD;
 
 #[test]
@@ -92,4 +94,19 @@ fn try_fast_path_test() {
     number.exponent = 36;
     assert_eq!(number.try_fast_path::<f32, { STANDARD }>(), None);
     assert_eq!(number.try_fast_path::<f64, { STANDARD }>(), None);
+}
+
+#[cfg(all(feature = "format", feature = "power-of-two"))]
+#[test]
+fn mixed_radix_not_fast_path_test() {
+    let number = Number {
+        exponent: -4,
+        mantissa: 12345,
+        is_negative: false,
+        many_digits: false,
+        integer: &[],
+        fraction: None,
+    };
+    assert!(!number.is_fast_path::<f64, { C_HEX_STRING }>());
+    assert_eq!(number.try_fast_path::<f64, { C_HEX_STRING }>(), None);
 }
